@@ -42,11 +42,11 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="min-h-full">
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body className="min-h-full bg-(--md-sys-color-surface) font-(family-name:--md-ref-typeface-plain) text-(--md-sys-color-on-surface)">
         {children}
         <TanStackDevtools
           config={{

@@ -9,6 +9,8 @@ import tailwindcss from '@tailwindcss/vite'
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
+  // Let Vite resolve M3You's extensionless imports during server rendering.
+  ssr: { noExternal: ['m3you', '@material/material-color-utilities'] },
   plugins: [
     devtools(),
     tailwindcss(),

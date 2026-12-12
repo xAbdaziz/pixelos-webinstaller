@@ -3,3 +3,14 @@ allowBuilds:
   lightningcss: true
 packages:
   - .
+permissions:
+  '@tanstack/devtools-vite':
+    skills: true
+  '@tanstack/react-router':
+    skills: [react-router, router-query]
+  '@tanstack/react-start':
+    skills: [react-start]
+skills:
+  dirs:
+    - .agent/skills
+    - .agents/skills
