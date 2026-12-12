@@ -9,12 +9,17 @@ import tailwindcss from '@tailwindcss/vite'
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
-  // Let Vite resolve M3You's extensionless imports during server rendering.
+  // Let Vite resolve M3You's extensionless imports when generating the SPA shell.
   ssr: { noExternal: ['m3you', '@material/material-color-utilities'] },
   plugins: [
     devtools(),
     tailwindcss(),
-    tanstackStart(),
+    tanstackStart({
+      spa: {
+        enabled: true,
+        prerender: { outputPath: '/index.html' },
+      },
+    }),
     viteReact(),
     babel({ presets: [reactCompilerPreset()] }),
   ],

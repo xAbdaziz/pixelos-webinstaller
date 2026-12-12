@@ -5,6 +5,7 @@ import {
 } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
+import { ThemeProvider } from 'better-themes'
 import Navbar from '#/components/navbar'
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 
@@ -43,13 +44,15 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="min-h-full">
+    <html lang="en" className="min-h-full" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body className="min-h-full bg-(--md-sys-color-surface) font-(family-name:--md-ref-typeface-plain) text-(--md-sys-color-on-surface)">
-        <Navbar />
-        {children}
+        <ThemeProvider attribute={['class', 'data-theme']}>
+          <Navbar />
+          {children}
+        </ThemeProvider>
         <TanStackDevtools
           config={{
             position: 'bottom-right',

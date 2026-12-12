@@ -1,4 +1,5 @@
 import { AppBar } from 'm3you'
+import { ThemeMenu } from './theme-menu'
 
 export default function Navbar() {
   return (
@@ -14,6 +15,7 @@ export default function Navbar() {
           <span className="size-10 bg-current mask-[url('/pixelos.svg')] mask-contain mask-center mask-no-repeat" />
         </a>
       }
+      trailingIcons={<ThemeMenu />}
     />
   )
 }

@@ -1,2 +1,4 @@
 @import "tailwindcss";
 @import "m3you/styles.css" layer(components);
+
+@custom-variant dark (&:where(.dark, .dark *));
